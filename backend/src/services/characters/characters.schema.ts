@@ -13,6 +13,7 @@ export const charactersSchema = Type.Object(
     _id: ObjectIdSchema(),
     name: Type.String(),
     class: Type.String(),
+    level: Type.Optional(Type.Integer({ minimum: 1 })),
     userId: ObjectIdSchema() // The user who owns this character
   },
   { $id: 'Characters', additionalProperties: false }
@@ -24,7 +25,7 @@ export const charactersResolver = resolve<Characters, HookContext<CharactersServ
 export const charactersExternalResolver = resolve<Characters, HookContext<CharactersService>>({})
 
 // Schema for creating new entries
-export const charactersDataSchema = Type.Pick(charactersSchema, ['name', 'class'], {
+export const charactersDataSchema = Type.Pick(charactersSchema, ['name', 'class', 'level'], {
   $id: 'CharactersData'
 })
 export type CharactersData = Static<typeof charactersDataSchema>
