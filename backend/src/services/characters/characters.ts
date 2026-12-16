@@ -15,11 +15,27 @@ import {
 } from './characters.schema'
 
 import type { Application } from '../../declarations'
+import { DEFAULT_INVENTORY, DEFAULT_MAX_HP } from '../inventory/inventory.items'
 import { CharactersService, getOptions } from './characters.class'
 import { charactersPath, charactersMethods } from './characters.shared'
+import type { CharactersData } from './characters.schema'
 
 export * from './characters.class'
 export * from './characters.schema'
+
+export const applyCharacterDefaults = <T extends Partial<CharactersData>>(data: T) => {
+  const maxHp = data.maxHp ?? DEFAULT_MAX_HP
+  return {
+    ...data,
+    maxHp,
+    hp: data.hp ?? maxHp,
+    inventory: data.inventory !== undefined ? [...data.inventory] : [...DEFAULT_INVENTORY]
+  }
+}
+
+const withCharacterDefaults = () => (context: any) => {
+  context.data = applyCharacterDefaults(context.data)
+}
 
 // This hook ensures that users can only see their own characters.
 const limitToOwner = () => (context: any) => {
@@ -64,6 +80,7 @@ export const characters = (app: Application) => {
       find: [limitToOwner()],
       get: [limitToOwner()],
       create: [
+        withCharacterDefaults(),
         schemaHooks.validateData(charactersDataValidator),
         schemaHooks.resolveData(charactersDataResolver),
         addOwner()

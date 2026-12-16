@@ -14,6 +14,9 @@ export const charactersSchema = Type.Object(
     name: Type.String(),
     class: Type.String(),
     level: Type.Optional(Type.Integer({ minimum: 1 })),
+    hp: Type.Integer({ minimum: 0 }),
+    maxHp: Type.Integer({ minimum: 1 }),
+    inventory: Type.Array(Type.String()),
     userId: ObjectIdSchema() // The user who owns this character
   },
   { $id: 'Characters', additionalProperties: false }
@@ -25,9 +28,17 @@ export const charactersResolver = resolve<Characters, HookContext<CharactersServ
 export const charactersExternalResolver = resolve<Characters, HookContext<CharactersService>>({})
 
 // Schema for creating new entries
-export const charactersDataSchema = Type.Pick(charactersSchema, ['name', 'class', 'level'], {
-  $id: 'CharactersData'
-})
+export const charactersDataSchema = Type.Object(
+  {
+    name: Type.String(),
+    class: Type.String(),
+    level: Type.Optional(Type.Integer({ minimum: 1 })),
+    hp: Type.Optional(Type.Integer({ minimum: 0 })),
+    maxHp: Type.Optional(Type.Integer({ minimum: 1 })),
+    inventory: Type.Optional(Type.Array(Type.String()))
+  },
+  { $id: 'CharactersData' }
+)
 export type CharactersData = Static<typeof charactersDataSchema>
 export const charactersDataValidator = getValidator(charactersDataSchema, dataValidator)
 export const charactersDataResolver = resolve<Characters, HookContext<CharactersService>>({})

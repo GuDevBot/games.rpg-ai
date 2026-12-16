@@ -1,6 +1,13 @@
 import type { ClientApplication } from '../../client'
 import type { GameMasterService } from './game-master.class'
 
+export type {
+  GameMaster,
+  GameMasterData,
+  GameMasterQuery,
+  GameMasterPatch
+} from './game-master.schema'
+
 export type GameMasterClientService = Pick<
   GameMasterService,
   (typeof gameMasterMethods)[number]
