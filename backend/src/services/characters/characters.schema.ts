@@ -8,12 +8,16 @@ import { dataValidator, queryValidator } from '../../validators'
 import type { CharactersService } from './characters.class'
 
 // Main data model schema
+export const attributesSchema = Type.Record(Type.String(), Type.Integer({ minimum: 0 }))
+
 export const charactersSchema = Type.Object(
   {
     _id: ObjectIdSchema(),
     name: Type.String(),
     class: Type.String(),
     level: Type.Optional(Type.Integer({ minimum: 1 })),
+    hp: Type.Optional(Type.Integer({ minimum: 0 })),
+    attributes: Type.Optional(attributesSchema),
     userId: ObjectIdSchema() // The user who owns this character
   },
   { $id: 'Characters', additionalProperties: false }
@@ -25,9 +29,13 @@ export const charactersResolver = resolve<Characters, HookContext<CharactersServ
 export const charactersExternalResolver = resolve<Characters, HookContext<CharactersService>>({})
 
 // Schema for creating new entries
-export const charactersDataSchema = Type.Pick(charactersSchema, ['name', 'class', 'level'], {
-  $id: 'CharactersData'
-})
+export const charactersDataSchema = Type.Pick(
+  charactersSchema,
+  ['name', 'class', 'level', 'hp', 'attributes'],
+  {
+    $id: 'CharactersData'
+  }
+)
 export type CharactersData = Static<typeof charactersDataSchema>
 export const charactersDataValidator = getValidator(charactersDataSchema, dataValidator)
 export const charactersDataResolver = resolve<Characters, HookContext<CharactersService>>({})
