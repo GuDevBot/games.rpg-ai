@@ -64,5 +64,83 @@ describe('characters service', () => {
         })
       )
     })
+
+    it('accepts a character sheet with hp and attributes', async () => {
+      const character = await charactersDataValidator({
+        name: 'Aragorn',
+        class: 'Ranger',
+        level: 4,
+        hp: 0,
+        attributes: {
+          forca: 16,
+          destreza: 14,
+          constituicao: 15,
+          inteligencia: 12,
+          sabedoria: 13,
+          carisma: 11
+        }
+      })
+
+      assert.deepStrictEqual(character, {
+        name: 'Aragorn',
+        class: 'Ranger',
+        level: 4,
+        hp: 0,
+        attributes: {
+          forca: 16,
+          destreza: 14,
+          constituicao: 15,
+          inteligencia: 12,
+          sabedoria: 13,
+          carisma: 11
+        }
+      })
+    })
+
+    it('rejects a negative hp', async () => {
+      await assert.rejects(
+        charactersDataValidator({
+          name: 'Aragorn',
+          class: 'Ranger',
+          hp: -1
+        })
+      )
+    })
+
+    it('rejects a non-integer hp', async () => {
+      await assert.rejects(
+        charactersDataValidator({
+          name: 'Aragorn',
+          class: 'Ranger',
+          hp: 5.5
+        })
+      )
+
+      await assert.rejects(
+        charactersDataValidator({
+          name: 'Aragorn',
+          class: 'Ranger',
+          hp: '5'
+        })
+      )
+    })
+
+    it('rejects non-integer or negative attributes', async () => {
+      await assert.rejects(
+        charactersDataValidator({
+          name: 'Aragorn',
+          class: 'Ranger',
+          attributes: { forca: 1.5 }
+        })
+      )
+
+      await assert.rejects(
+        charactersDataValidator({
+          name: 'Aragorn',
+          class: 'Ranger',
+          attributes: { forca: -1 }
+        })
+      )
+    })
   })
 })

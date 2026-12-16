@@ -22,7 +22,7 @@ export * from './game-master.schema'
 // A configure function that registers the service and its hooks via `app.configure`
 export const gameMaster = (app: Application) => {
   // Register our service on the Feathers application
-  app.use(gameMasterPath, new GameMasterService(), {
+  app.use(gameMasterPath, new GameMasterService(app), {
     // A list of all methods this service exposes externally
     methods: gameMasterMethods,
     // You can add additional custom events to be sent to clients here
