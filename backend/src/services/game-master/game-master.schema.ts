@@ -10,7 +10,10 @@ import type { GameMasterService } from './game-master.class'
 // Main data model schema
 export const gameMasterSchema = Type.Object(
   {
-    action: Type.String()
+    action: Type.String(),
+    characterSheet: Type.Optional(Type.String()),
+    campaignSummary: Type.Optional(Type.String()),
+    narrativeTone: Type.Optional(Type.String())
   },
   { $id: 'GameMaster', additionalProperties: false }
 )
@@ -21,9 +24,13 @@ export const gameMasterResolver = resolve<GameMaster, HookContext<GameMasterServ
 export const gameMasterExternalResolver = resolve<GameMaster, HookContext<GameMasterService>>({})
 
 // Schema for creating new entries
-export const gameMasterDataSchema = Type.Pick(gameMasterSchema, ['action'], {
-  $id: 'GameMasterData'
-})
+export const gameMasterDataSchema = Type.Pick(
+  gameMasterSchema,
+  ['action', 'characterSheet', 'campaignSummary', 'narrativeTone'],
+  {
+    $id: 'GameMasterData'
+  }
+)
 export type GameMasterData = Static<typeof gameMasterDataSchema>
 export const gameMasterDataValidator = getValidator(gameMasterDataSchema, dataValidator)
 export const gameMasterDataResolver = resolve<GameMaster, HookContext<GameMasterService>>({})
