@@ -23,6 +23,19 @@ This project uses [Feathers](http://feathersjs.com). An open source framework fo
     npm start
     ```
 
+## Inventory
+
+Authenticated characters have `hp`, `maxHp` and `inventory`. New characters
+start with full HP (100) and one `health-potion` (Poção de Cura), which restores
+20 HP up to `maxHp`.
+
+* `GET /inventory?characterId=<id>` lists the character's items, HP and the
+  `canUseHealthPotion` flag (use it to enable/disable the potion button).
+* `PATCH /inventory/<characterId>` with `{ "item": "health-potion" }` (or `{}`)
+  consumes one potion, restores HP and returns the updated inventory plus the
+  Game Master's `narrative` mentioning the item use.
+* Using a potion when the character has none returns `400 Bad Request`.
+
 ## Testing
 
 Run `npm test` and all your tests in the `test/` directory will be run.
