@@ -17,6 +17,7 @@ import { GameMasterService } from './game-master.class'
 import { gameMasterPath, gameMasterMethods } from './game-master.shared'
 
 export * from './game-master.class'
+export * from './game-master.prompt'
 export * from './game-master.schema'
 
 // A configure function that registers the service and its hooks via `app.configure`
@@ -45,7 +46,7 @@ export const gameMaster = (app: Application) => {
       create: [
         schemaHooks.validateData(gameMasterDataValidator),
         schemaHooks.resolveData(gameMasterDataResolver)
-      ],
+      ]
     },
     after: {
       all: []
