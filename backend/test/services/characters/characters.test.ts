@@ -47,6 +47,42 @@ describe('characters service', () => {
       )
     })
 
+    it('accepts hp, maxHp and inventory items', async () => {
+      const character = await charactersDataValidator({
+        name: 'Aragorn',
+        class: 'Ranger',
+        hp: 40,
+        maxHp: 100,
+        inventory: [{ name: 'Poção de Cura', quantity: 1 }]
+      })
+
+      assert.deepStrictEqual(character, {
+        name: 'Aragorn',
+        class: 'Ranger',
+        hp: 40,
+        maxHp: 100,
+        inventory: [{ name: 'Poção de Cura', quantity: 1 }]
+      })
+    })
+
+    it('rejects invalid hp and inventory quantities', async () => {
+      await assert.rejects(
+        charactersDataValidator({
+          name: 'Legolas',
+          class: 'Archer',
+          hp: -1
+        })
+      )
+
+      await assert.rejects(
+        charactersDataValidator({
+          name: 'Legolas',
+          class: 'Archer',
+          inventory: [{ name: 'Poção de Cura', quantity: 0 }]
+        })
+      )
+    })
+
     it('rejects a non-integer level', async () => {
       await assert.rejects(
         charactersDataValidator({

@@ -23,6 +23,14 @@ export type {
   CharactersPatch
 } from './services/characters/characters.shared'
 
+import { inventoryClient } from './services/inventory/inventory.shared'
+export type {
+  InventoryData,
+  InventoryQuery,
+  InventoryState,
+  UseInventoryItemResult
+} from './services/inventory/inventory.shared'
+
 export interface Configuration {
   connection: TransportConnection<ServiceTypes>
 }
@@ -50,6 +58,7 @@ export const createClient = <Configuration = any,>(
   client.set('connection', connection)
 
   client.configure(charactersClient)
+  client.configure(inventoryClient)
   client.configure(userClient)
   client.configure(gameMasterClient)
   return client
