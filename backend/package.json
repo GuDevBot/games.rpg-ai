@@ -36,7 +36,9 @@
   "main": "lib/client",
   "scripts": {
     "dev": "nodemon -x ts-node src/index.ts",
+    "typecheck": "tsc --noEmit",
     "compile": "shx rm -rf lib/ && tsc",
+    "build": "npm run compile",
     "start": "node lib/",
     "prettier": "npx prettier \"**/*.ts\" --write",
     "mocha": "cross-env NODE_ENV=test mocha test/ --require ts-node/register --recursive --extension .ts --exit",

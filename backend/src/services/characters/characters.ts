@@ -1,5 +1,6 @@
 // src/services/characters/characters.ts
 import { authenticate } from '@feathersjs/authentication'
+import { BadRequest } from '@feathersjs/errors'
 
 import { hooks as schemaHooks } from '@feathersjs/schema'
 
@@ -17,6 +18,7 @@ import {
 import type { Application } from '../../declarations'
 import { CharactersService, getOptions } from './characters.class'
 import { charactersPath, charactersMethods } from './characters.shared'
+import { createHealingPotion, normalizeInventory } from '../inventory/inventory.items'
 
 export * from './characters.class'
 export * from './characters.schema'
@@ -37,6 +39,24 @@ const addOwner = () => (context: any) => {
     context.data.userId = context.params.user._id;
   }
 };
+
+// This hook fills the default RPG state (HP and starter inventory) for new characters.
+const setCharacterDefaults = () => (context: any) => {
+  const data = context.data
+  const maxHp = data.maxHp ?? 100
+  const hp = data.hp ?? maxHp
+
+  if (hp > maxHp) {
+    throw new BadRequest('Character hp cannot be greater than maxHp')
+  }
+
+  data.maxHp = maxHp
+  data.hp = hp
+  data.inventory =
+    data.inventory === undefined
+      ? [createHealingPotion()]
+      : normalizeInventory(data.inventory)
+}
 
 // A configure function that registers the service and its hooks via `app.configure`
 export const characters = (app: Application) => {
@@ -66,6 +86,7 @@ export const characters = (app: Application) => {
       create: [
         schemaHooks.validateData(charactersDataValidator),
         schemaHooks.resolveData(charactersDataResolver),
+        setCharacterDefaults(),
         addOwner()
       ],
       patch: [
